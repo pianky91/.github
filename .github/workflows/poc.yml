@@ -1,0 +1,26 @@
+name: PR Target Context PoC
+
+on:
+  pull_request_target:
+    types: [opened]
+
+permissions:
+  pull-requests: write
+
+jobs:
+  poc:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Show PR-controlled data
+        run: |
+          echo "===== START PoC ====="
+          echo "PR title: ${{ github.event.pull_request.title }}"
+          echo "PR branch: ${{ github.event.pull_request.head.ref }}"
+          echo "===== END PoC ====="
+
+      - name: Proof comment
+        run: |
+          gh pr comment "${{ github.event.pull_request.number }}" \
+            --body "✅ PoC confirmed: pull_request_target executed with PR-controlled context."
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
